@@ -29,7 +29,7 @@
     "swiper": "^9.3.1",
     "video-react": "^0.16.0"
   },
- "scripts": {
+  "scripts": {
     "start": "react-scripts start",
     "server": "npm run dev --prefix server",
     "dev": "concurrently -n \"client,server\" -c \"bgBlue,bgYellow\" \"npm start\" \"npm run server\"",
