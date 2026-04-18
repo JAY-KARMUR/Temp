@@ -27,7 +27,8 @@ exports.resetPasswordToken = async (req, res) => {
             new: true
         });
 
-        const url = `https://study-notion-gtsc.onrender.com/update-password/${token}`;
+        // const url = `https://study-notion-gtsc.onrender.com/update-password/${token}`;
+        const url = `http://localhost:3000/update-password/${token}`;
 
         // Create email body with the reset link
         const emailBody = `

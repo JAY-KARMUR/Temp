@@ -22,7 +22,7 @@ cloudinaryConnect();
 // Middlewares
 app.use(express.json());
 app.use(cookieParser());
-app.use(express.static(path.join(__dirname, '../build')));
+// app.use(express.static(path.join(__dirname, '../build'))); // Only needed for production
 // app.use(
 // 	cors({
 // 		origin: "*",
@@ -31,7 +31,8 @@ app.use(express.static(path.join(__dirname, '../build')));
 // );
 
 app.use(cors({
-  origin: "https://study-notion-gtsc.onrender.com",
+//   origin: "https://study-notion-gtsc.onrender.com",
+  origin: "http://localhost:3000",
   credentials: true,   // allow cookies, authorization headers, etc.
 }));
 
@@ -43,23 +44,7 @@ app.use(
 	})
 );
 
-// Setting up routes
-app.use("/api/v1/auth", userRoutes);
-app.use("/api/v1/profile", profileRoutes);
-app.use("/api/v1/course", courseRoutes);
-app.use("/api/v1/payment", paymentRoutes);
-app.use("/api/v1/reach", contactUsRoute);     
-
-// app.get('/*', (req, res) => {
-//   res.sendFile(path.join(__dirname, '../build/index.html'));
-// });
-
-app.use((req, res) => {
-  res.sendFile(path.join(__dirname, '../build/index.html'));
-
-});
 // Testing the server
-
 app.get("/", (req, res) => {
 	return res.json({
 		success: true,
@@ -67,14 +52,26 @@ app.get("/", (req, res) => {
 	});
 });
 
+// Setting up routes
+app.use("/api/v1/auth", userRoutes);
+app.use("/api/v1/profile", profileRoutes);
+app.use("/api/v1/course", courseRoutes);
+app.use("/api/v1/payment", paymentRoutes);
+app.use("/api/v1/reach", contactUsRoute);
+
+// Test endpoint
+app.get("/api/v1/test", (req, res) => {
+  res.status(200).json({ success: true, message: "Backend is working!" });
+});
+
+// Catch-all: only used in production when serving built React app
+// app.use((req, res) => {
+//   res.sendFile(path.join(__dirname, '../build/index.html'));
+// });
+
 // Listening to the server
 app.listen(PORT, () => {
 	console.log(`App is listening at ${PORT}`);
-});
-
-// In your Express route file (like routes/test.js or directly in app.js)
-app.get("/api/v1/test", (req, res) => {
-  res.status(200).json({ success: true, message: "Backend is working!" });
 });
 
 
